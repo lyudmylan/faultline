@@ -31,6 +31,17 @@ Python 3.12+, FastAPI on uvicorn, managed with uv. Started with
 | `PORT` | `8000` | bind port |
 | `FAULTLINE_LOG_DIR` | `./logs` | directory for the JSON log file |
 
+**Container image.** Each release publishes
+`ghcr.io/lyudmylan/faultline:<version>` for linux/amd64 and linux/arm64.
+`docker run -p 8000:8000 <image>` starts the service with no file and no
+setting. The image sets `HOST=0.0.0.0`, because the container network is
+the boundary there, `PORT=8000`, and `FAULTLINE_LOG_DIR=/var/log/faultline`.
+It runs as a non-root user and carries a Docker health check on
+`GET /health`. The API, the failure semantics and the telemetry are the
+same as outside a container. `docs/fault-catalog.md` lists, for a lab that
+runs the image, each fault with its controls and the measurements it
+changes.
+
 ## 4. API contract
 
 The normative machine-readable contract is `docs/openapi.json`, exported
@@ -175,6 +186,14 @@ Each invariant is enforced by at least one test.
   schema changes, MINOR for additive surface, PATCH for fixes. Each release:
   CHANGELOG entry, `pyproject.toml` version bump, annotated git tag —
   in the same commit.
+- The push of a release tag publishes the container image of that version
+  (`.github/workflows/publish.yml`). The workflow tests that the image
+  starts and reports healthy before it pushes, and it fails when the image
+  of that version exists already. A published version is not rebuilt; a fix
+  gets a new version.
+- `docs/fault-catalog.md` names the image of the current version and
+  describes the measurements and the fault controls. A test fails when the
+  document and the running service differ.
 
 ## 7. Acceptance criteria
 

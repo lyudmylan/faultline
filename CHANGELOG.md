@@ -4,6 +4,20 @@ All notable changes to faultline. The format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning follows the
 semantic-versioning policy in docs/SPEC.md section 6.
 
+## [0.2.0] - 2026-12-06
+
+### Added
+
+- Container image `ghcr.io/lyudmylan/faultline:<version>` for linux/amd64
+  and linux/arm64, published by a workflow on each release tag. The image
+  starts with one command, binds `0.0.0.0:8000` inside the container, runs
+  as a non-root user, and carries a health check on `GET /health`.
+- `docs/fault-catalog.md`: the measurements, and for each fault the call
+  that turns it on, the call that turns it off, and the measurements that
+  change. A doc-promise test keeps it in step with the service.
+
+No change to the API, the failure semantics, or the telemetry.
+
 ## [0.1.0] - 2026-07-28
 
 Initial release.

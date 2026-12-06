@@ -31,6 +31,12 @@ curl -X POST http://127.0.0.1:8000/chaos/enable -H 'content-type: application/js
 curl http://127.0.0.1:8000/metrics
 ```
 
+Or run the published image, which needs neither Python nor uv:
+
+```sh
+docker run --rm -p 8000:8000 ghcr.io/lyudmylan/faultline:0.2.0
+```
+
 `/products/3` is one of the two seeded defects (D1: division by zero on a
 zero-stock row) — expect a 500 and a stack trace in the logs. Interactive
 API docs are at `/docs`.
@@ -48,6 +54,13 @@ API docs are at `/docs`.
 - **Telemetry** — one JSON object per log line (stdout + rotating
   `app.log`), request correlation via `X-Request-ID`, Prometheus metrics
   at `/metrics`.
+
+## Running it as a lab target
+
+[docs/fault-catalog.md](docs/fault-catalog.md) lists every fault with the
+call that turns it on, the call that turns it off, and the Prometheus
+measurements that change. It also says how to set the healthy state and how
+to produce full downtime.
 
 ## Development
 
