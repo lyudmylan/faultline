@@ -42,3 +42,18 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv export --no-emit-project --no-dev --format requirements-txt > requirements.txt
       - run: uvx pip-audit --strict -r requirements.txt
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: faultline:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      # The same check runs before a release publishes the image.
+      - run: scripts/smoke-image.sh faultline:ci

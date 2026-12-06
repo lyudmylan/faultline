@@ -1,0 +1,7 @@
+# Allow-list: the image needs only the package metadata and the source.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+**/__pycache__
